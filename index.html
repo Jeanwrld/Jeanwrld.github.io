@@ -401,6 +401,17 @@ footer { padding: 8rem 3rem 4rem; }
 
 
   }
+
+/* ── BACKTEST LIE DETECTOR ── */
+.project-backtest { --p-accent: #4dabf7; }
+.project-backtest .project-link { color: var(--p-accent); border-bottom-color: rgba(77,171,247,0.25); }
+.project-backtest .project-link:hover { border-bottom-color: var(--p-accent); }
+.project-backtest .callout { border-left-color: var(--p-accent); background: rgba(77,171,247,0.04); }
+.project-backtest .callout-label { color: var(--p-accent); }
+.project-backtest .detail-cards .detail-card:first-child { border-left: 2px solid var(--p-accent); }
+.project-backtest .verdict-word { color: #ff7a33; }
+.project-backtest .verdict-stat-num span { color: var(--p-accent); }
+.backtest-chart { display: block; width: 100%; height: auto; margin-bottom: 1.5rem; }
 </style>
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
@@ -831,6 +842,77 @@ footer { padding: 8rem 3rem 4rem; }
           <p class="detail-card-label">Inference Cadence</p>
           <p class="detail-card-val mono" style="font-size:1rem;">Hourly</p>
           <p class="detail-card-sub">GitHub Actions · auto-commits outcome logs</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ── BACKTEST LIE DETECTOR ── -->
+  <div class="project project-backtest reveal reveal-delay-1">
+    <div class="project-header">
+      <div>
+        <p class="project-client">✣HOJB — Research · Dev Tool</p>
+        <h2 class="project-title">Is Your Backtest Lying?</h2>
+        <p class="project-hook">"Hide the future, rerun the code, and see whether the past changes."</p>
+      </div>
+      <div class="project-tags">
+        <span class="tag">Quantitative Finance</span>
+        <span class="tag">Python</span>
+        <span class="tag">Streamlit · 2026</span>
+      </div>
+    </div>
+
+    <div class="verdict-banner">
+      <div class="verdict-left">
+        <div class="verdict-word">Lying.</div>
+        <div class="verdict-sub">472 past signals changed</div>
+      </div>
+      <div class="verdict-bar">
+        <svg class="backtest-chart" viewBox="0 0 480 120" role="img" aria-label="Claimed returns climb while replayed returns stay flat">
+          <polyline points="0,108 60,98 120,88 180,74 240,62 300,48 360,38 420,20 480,6" fill="none" stroke="#ff7a33" stroke-width="3"/>
+          <polyline points="0,108 80,105 160,110 240,106 320,111 400,107 480,105" fill="none" stroke="#4dabf7" stroke-width="3"/>
+        </svg>
+        <div class="verdict-stats">
+          <div>
+            <div class="verdict-stat-num">+702%</div>
+            <div class="verdict-stat-label">Claimed</div>
+          </div>
+          <div>
+            <div class="verdict-stat-num"><span>+2.6%</span></div>
+            <div class="verdict-stat-label">Replayed</div>
+          </div>
+          <div>
+            <div class="verdict-stat-num">472</div>
+            <div class="verdict-stat-label">Signals Changed</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-body">
+      <div>
+        <p class="project-desc">A <strong>lookahead-leak detector</strong> for trading strategies. It reruns feature code on truncated history, one row at a time. If an earlier signal changes when later data is hidden, the code was peeking.</p>
+        <p class="project-desc">The web app demonstrates common mistakes side by side. A command-line version checks your own features and returns a <strong>failing exit code</strong> on a leak.</p>
+        <div class="callout">
+          <p class="callout-label">Demo Data</p>
+          <p class="callout-text">Figures come from a centered moving average tested on <strong>random prices</strong>, where any large profit should make you suspicious.</p>
+        </div>
+        <div class="project-links">
+          <a href="https://backtest-lie-detector-zpfxinmbhi2kys4fwq6hgd.streamlit.app" target="_blank" class="project-link">Live Demo →</a>
+          <a href="https://github.com/Jeanwrld/backtest-lie-detector" target="_blank" class="project-link">GitHub →</a>
+        </div>
+      </div>
+      <div class="detail-cards">
+        <div class="detail-card">
+          <p class="detail-card-label">Method</p>
+          <p class="detail-card-val" style="font-size:1.1rem;">Truncation replay</p>
+          <p class="detail-card-sub">Compare each past value with the full-history run</p>
+        </div>
+        <div class="detail-card">
+          <p class="detail-card-label">Leaks Demonstrated</p>
+          <p class="detail-card-val">3</p>
+          <p class="detail-card-sub">Centered average, full-history z-score, shift(-1)</p>
         </div>
       </div>
     </div>
