@@ -958,6 +958,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 
 @media (max-width: 640px) {
+  .hero { justify-content: flex-start; padding-block: clamp(5.5rem, 14vh, 7rem) clamp(2rem, 5vh, 3.5rem); }
+  .hero-foot { margin-top: auto; }
+
   .project-head { grid-template-columns: 1fr; gap: 0.75rem; }
   .project-num { padding-top: 0; }
   .charts-pair { grid-template-columns: 1fr; }
